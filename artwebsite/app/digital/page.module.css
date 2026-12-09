@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap');
 
 .container {
   display: flex;
@@ -14,7 +13,7 @@
 }
 
 .title {
-  font-family: 'Homemade Apple', cursive;
+  font-family: var(--font-signature), cursive;
   font-size: 1.5rem;
   margin: 2rem 0;
   text-align: center;
@@ -28,7 +27,7 @@
 }
 
 .artTitle {
-  font-family: 'Palanquin', sans-serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 1rem;
   margin: 1rem 0 2rem 0;
   text-align: center;

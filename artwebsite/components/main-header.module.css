@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Palanquin:wght@100;200;300;400;500;600;700&display=swap');
 
 .container {
   height: 100%;
@@ -34,15 +33,17 @@
 }
 
 .name {
-  font-family: 'Homemade Apple', cursive, sans-serif;
+  font-family: var(--font-signature), cursive;
   font-size: 2.5rem;
+  color: var(--ink);
 }
 
 .title {
-  font-family: "Palanquin", sans-serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-weight: 300;
-  font-style: normal;
   font-size: 1.10rem;
+  font-style: italic;
+  color: var(--ink-soft);
   padding-bottom: 1rem;
 }
 

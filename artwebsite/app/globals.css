@@ -8,6 +8,20 @@
   box-sizing: border-box;
 }
 
+/* Site palette, all measured against the #ece8e0 wall. */
+:root {
+  --wall: #ece8e0;
+  --ink: #2e2a2a;       /* titles, names, links: warm charcoal, 11.6:1 */
+  --ink-soft: #3d3743;  /* subtitles and secondary lines, 9.4:1 */
+  --ink-muted: #6a6466; /* small print, 4.7:1 */
+  --accent: #8a2e1f;    /* hover / focus, 6.9:1 */
+}
+
+body {
+  font-family: var(--font-serif), Georgia, serif;
+  background: var(--wall);
+}
+
 a, p, h1, h2, h3, h4, h5, h6 {
-  color: #101720;
+  color: var(--ink);
 }
