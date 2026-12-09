@@ -1,28 +1,50 @@
+/* Same quiet style as the footer links: charcoal, with an underline that
+   draws in on hover. Charcoal is 9.5:1 and the terracotta hover 6.9:1
+   against the #ece8e0 wall. */
 .link {
   align-self: flex-start;
-  margin-top: 20px;
-  padding: 0 5rem;
-  font: 1.1rem 'Palanquin', sans-serif;
-  font-weight: 300;
-  color: #ff6f61;
+  margin-top: 16px;
+  margin-left: 5rem;
+  padding: 6px 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-position: 0 90%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s ease, color 0.2s ease;
 }
 
- @media screen and (max-width: 768px) {
+.link:hover,
+.link:focus-visible {
+  color: var(--accent);
+  background-size: 100% 1px;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media screen and (max-width: 768px) {
   .link {
-    font-size: 1rem;
     align-self: center;
-  }    
+    margin-left: 0;
+  }
 }
 
 @media screen and (max-width: 425px) {
   .link {
-    font-size: 1rem;
-    align-self: center;
-    margin-top: 5px;
-    padding-top: 5px;
+    margin-top: 8px;
   }
 }
 
-.link:hover {
-  color: #14b3ba !important;
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
 }

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Palanquin:wght@100;200;300;400;500;600;700&display=swap');
 
 @keyframes imageAppear {
   0% {
@@ -35,9 +34,9 @@
 }
 
 .title {
-  font-family: 'Palanquin', sans-serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 1rem;
-  color: #30292f;
+  color: var(--ink-soft);
 }
 
 @media screen and (max-width: 768px) {

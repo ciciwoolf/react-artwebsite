@@ -5,7 +5,7 @@ export const MainHeader = () => {
     <div className={styles.container}>
       <div className={styles.wrapper}>
         <p className={styles.name}>Cici Woolf</p>
-        <p className={styles.title}>...software developer & painter</p>
+        <p className={styles.title}>software engineer & painter</p>
       </div>
     </div>
   );

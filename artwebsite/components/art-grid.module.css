@@ -79,7 +79,7 @@
   text-align: center;
   color: white;
   text-transform: capitalize;
-  font-family: 'Palanquin', sans-serif;
+  font-family: var(--font-serif), Georgia, serif;
 }
 
 @media screen and (max-width: 425px) {

@@ -10,6 +10,8 @@ async function fetchGraphQL (query, variables = {}) {
       Authorization: `Bearer ${CONTENTFUL_ACCESS_TOKEN}`,
     },
     body: JSON.stringify({ query, variables }),
+    // Cache Contentful responses for an hour instead of fetching on every request.
+    next: { revalidate: 3600 },
   });
 
   const { data, errors } = await response.json();
