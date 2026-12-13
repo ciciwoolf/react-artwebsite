@@ -17,13 +17,20 @@ export function withTransform (src, transform) {
   return `${base}${UPLOAD}${rest.slice(0, at)}${transform}/${rest.slice(at)}`;
 }
 
+// cs_srgb converts every image to sRGB and drops its embedded colour profile.
+// Photos exported from iPhone Photos can carry an "Apple Wide Color Sharing
+// Profile"; Cloudinary copies it into each resized file (18 KB on a 24px
+// placeholder), and iPhone Safari fails to draw the JPEG XL it serves them,
+// leaving the card blank or black.
+const COLOR = 'cs_srgb';
+
 // next/image loader: one URL per srcset width.
 export function cloudinaryLoader ({ src, width, quality }) {
-  return withTransform(src, `f_auto,c_limit,w_${width},q_${quality || 'auto'}`);
+  return withTransform(src, `${COLOR},f_auto,c_limit,w_${width},q_${quality || 'auto'}`);
 }
 
-// A ~24px, heavily blurred copy (about 2.5 KB) used as the card's
-// background while the real image loads.
+// A ~24px, heavily blurred copy (about 100 bytes as JPEG XL, 3 KB as WebP)
+// used as the card's background while the real image loads.
 export function placeholderUrl (src) {
-  return withTransform(src, 'f_auto,c_limit,w_24,e_blur:400,q_30');
+  return withTransform(src, `${COLOR},f_auto,c_limit,w_24,e_blur:400,q_30`);
 }
