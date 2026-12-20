@@ -1,17 +1,34 @@
-import styles from './page.module.css';
-import { SquareWorks } from '@/data/data';
-import { FeaturedArtSlider } from '@/components/FeaturedArtSlider';
-import { MainHeader } from '@/components/MainHeader';
+import { getAllArtworks } from '@/lib/graphql';
+import { FanningDeck } from '@/components/FanningDeck';
+import { Footer } from '@/components/Footer';
 
-export default function Home() {
+const DECK_SIZE = 14;
+// The painting on top of the deck, in the centre of the fan, first on the wall.
+const LEAD_TITLE = 'Winter Oranges';
+const rank = (art) => (art.paintingTitle === LEAD_TITLE ? 2 : art.slideshow === true ? 1 : 0);
+
+export default async function Home() {
+  const artworks = await getAllArtworks();
+  // Paintings with an image (digital pieces are videos): the lead painting,
+  // then featured ones, then the rest.
+  // Some paintings exist as two Contentful entries pointing at the same
+  // Cloudinary image, so de-duplicate on the image's public id.
+  const seen = new Set();
+  const works = artworks
+    .filter((art) => art.mediaUrl)
+    .sort((a, b) => rank(b) - rank(a))
+    .filter((art) => {
+      const id = art.mediaUrl.split(/\/v\d+\//).pop();
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    })
+    .slice(0, DECK_SIZE);
+
   return (
-    <div className={styles.container}>
-      <MainHeader />
-      <FeaturedArtSlider data={SquareWorks} />
-      <footer className={styles.footer}>
-        <a href="https://github.com/ciciwoolf">Github</a>
-        <a href="https://www.linkedin.com/in/christinewoolf/">LinkedIn</a>
-      </footer>
-    </div>
+    <main>
+      <FanningDeck works={works} />
+      <Footer />
+    </main>
   );
 }
