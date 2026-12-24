@@ -17,10 +17,10 @@ const serif = Cormorant_Garamond({
 });
 
 export const metadata = {
-  title: "The Art of Cici Woolf",
-  description: "Cici Woolf's Digital Art Portfolio.",
-  keywords: "art, software, Christine Woolf, Cici Woolf, paintings",
-  author: "Christine 'Cici' Woolf",
+  title: "Christine Woolf Paints",
+  description: "Christine Woolf's Digital Art Portfolio.",
+  keywords: "art, software, Christine Woolf, C. Woolf, paintings",
+  author: "Christine Woolf",
 };
 
 export default function RootLayout({ children }) {
