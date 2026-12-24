@@ -146,7 +146,7 @@ export function FanningDeck ({ works }) {
     <section ref={sectionRef} className={styles.intro} aria-label="Introduction">
       <div className={styles.sticky}>
         <header className={styles.header} style={{ opacity: 1 - clamp((progress - 0.45) / 0.45) * 0.15 }}>
-          <h1 className={styles.name}>Cici Woolf</h1>
+          <h1 className={styles.name}>C. Woolf</h1>
           <p className={styles.subtitle}>Oil · Watercolor · Gouache · JavaScript</p>
         </header>
 

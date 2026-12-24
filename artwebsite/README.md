@@ -1,7 +1,7 @@
 
 ## Deployed on Vercel
 
-# www.theartofciciwoolf.com
+# www.christinewoolfpaints.com
 
 This app is deployed using Vercel.
 
